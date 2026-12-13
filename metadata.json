@@ -1,0 +1,6 @@
+{
+  "name": "Alumni Spotlight — GDG on Campus IET DAVV",
+  "description": "Create and download a personalized 1080x1350 Alumni Spotlight PNG poster for GDG on Campus IET DAVV directly in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumni Spotlight — GDG on Campus IET DAVV</title>
+    <meta
+      name="description"
+      content="Create and download a personalized 1080x1350 Alumni Spotlight PNG poster for GDG on Campus IET DAVV directly in your browser."
+    />
+    <meta property="og:title" content="Alumni Spotlight — GDG on Campus IET DAVV" />
+    <meta
+      property="og:description"
+      content="Create and download a personalized 1080x1350 Alumni Spotlight PNG poster for GDG on Campus IET DAVV directly in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Outfit (headings & names) + Inter (body & UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         DESIGN TOKENS & RESET
+         ===================================================================== */
+      :root {
+        --bg-page: #f8f9fa;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f1f3f4;
+        --border-hairline: #e8eaed;
+        --border-input: #dadce0;
+        --border-focus: #1a73e8;
+
+        --ink-primary: #111317;
+        --ink-secondary: #3c4043;
+        --ink-muted: #5f6368;
+        --ink-placeholder: #80868b;
+
+        --google-blue: #4285f4;
+        --brand-blue: #1a73e8;
+        --brand-blue-hover: #1557b0;
+        --google-red: #ea4335;
+        --google-yellow: #fbbc04;
+        --google-green: #34a853;
+        --kicker-green: #1e8e3e;
+
+        --warn-text: #b06000;
+        --error-text: #c5221f;
+        --error-bg: #fce8e6;
+
+        --radius-card: 20px;
+        --radius-input: 12px;
+        --radius-button: 12px;
+
+        --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-page);
+        color: var(--ink-primary);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      /* =====================================================================
+         TOP 4-COLOR ACCENT BAR (ECHOES POSTER MOTIF)
+         ===================================================================== */
+      .gdg-top-stripe {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        height: 5px;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .gdg-top-stripe span:nth-child(1) {
+        background: var(--google-blue);
+      }
+      .gdg-top-stripe span:nth-child(2) {
+        background: var(--google-red);
+      }
+      .gdg-top-stripe span:nth-child(3) {
+        background: var(--google-yellow);
+      }
+      .gdg-top-stripe span:nth-child(4) {
+        background: var(--google-green);
+      }
+
+      /* =====================================================================
+         PAGE LAYOUT (MOBILE-FIRST SINGLE COLUMN -> BALANCED DESKTOP STUDIO)
+         ===================================================================== */
+      .page-shell {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+
+      .app-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-meta {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .studio-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (min-width: 640px) {
+        .page-shell {
+          padding: 28px 28px 64px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .page-shell {
+          padding: 32px 36px 72px;
+        }
+
+        .studio-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+          gap: 40px;
+        }
+
+        .preview-column {
+          position: sticky;
+          top: 28px;
+        }
+      }
+
+      /* =====================================================================
+         FORM PANEL
+         ===================================================================== */
+      .form-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 24px 20px;
+      }
+
+      @media (min-width: 640px) {
+        .form-card {
+          padding: 32px;
+        }
+      }
+
+      .form-intro {
+        margin-bottom: 24px;
+      }
+
+      .form-heading {
+        margin: 0 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 1.875rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .form-heading .accent {
+        color: var(--brand-blue);
+      }
+
+      .form-subtitle {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-muted);
+      }
+
+      .spotlight-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Photo upload row */
+      .photo-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 16px;
+        background: var(--bg-page);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+      }
+
+      .photo-avatar-wrap {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 2px solid var(--brand-blue);
+        padding: 2px;
+        flex-shrink: 0;
+        background: var(--bg-surface);
+      }
+
+      .photo-avatar-preview {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--bg-subtle);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .photo-avatar-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-controls {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .photo-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .photo-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .photo-hint {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      .photo-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+
+      .btn-upload {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 14px;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-primary);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-input);
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+      }
+
+      .btn-upload:hover {
+        background: var(--bg-subtle);
+        border-color: #bdc1c6;
+      }
+
+      .btn-upload:focus-visible {
+        outline: 2px solid var(--brand-blue);
+        outline-offset: 2px;
+      }
+
+      .btn-remove-photo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+      }
+
+      .btn-remove-photo:hover {
+        color: var(--error-text);
+        background: var(--error-bg);
+      }
+
+      .btn-remove-photo[hidden] {
+        display: none;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Form fields */
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .field-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .field-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .required-mark {
+        color: var(--google-red);
+        font-weight: 700;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .step-num--blue {
+        background: var(--google-blue);
+        color: #ffffff;
+      }
+      .step-num--yellow {
+        background: var(--google-yellow);
+        color: #202124;
+      }
+      .step-num--green {
+        background: var(--google-green);
+        color: #ffffff;
+      }
+
+      .char-counter {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .char-counter.is-near {
+        color: var(--warn-text);
+      }
+
+      .char-counter.is-limit {
+        color: var(--error-text);
+        font-weight: 600;
+      }
+
+      .field-input,
+      .field-textarea {
+        width: 100%;
+        font-family: var(--font-body);
+        font-size: 16px; /* Prevents iOS Safari zoom on focus */
+        line-height: 1.45;
+        color: var(--ink-primary);
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-input);
+        padding: 13px 15px;
+        transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+      }
+
+      .field-input {
+        min-height: 50px;
+      }
+
+      .field-textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+
+      .field-input::placeholder,
+      .field-textarea::placeholder {
+        color: var(--ink-placeholder);
+      }
+
+      .field-input:hover,
+      .field-textarea:hover {
+        border-color: #bdc1c6;
+      }
+
+      .field-input:focus,
+      .field-textarea:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+      }
+
+      .field-input.is-invalid {
+        border-color: var(--error-text);
+        box-shadow: 0 0 0 3px rgba(197, 34, 31, 0.12);
+      }
+
+      .field-error {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--error-text);
+        margin: 0;
+      }
+
+      .field-error[hidden] {
+        display: none;
+      }
+
+      /* Primary Download Button */
+      .cta-block {
+        padding-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn-download {
+        width: 100%;
+        min-height: 54px;
+        padding: 14px 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 16.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        background: var(--brand-blue);
+        border: none;
+        border-radius: var(--radius-button);
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 150ms var(--ease-out),
+          transform 150ms var(--ease-out),
+          box-shadow 150ms var(--ease-out);
+        box-shadow: 0 1px 2px rgba(26, 115, 232, 0.25);
+      }
+
+      .btn-download:hover {
+        background: var(--brand-blue-hover);
+      }
+
+      .btn-download:active {
+        transform: scale(0.988);
+      }
+
+      .btn-download:focus-visible {
+        outline: 2px solid var(--brand-blue);
+        outline-offset: 3px;
+      }
+
+      .btn-download.is-success {
+        background: var(--kicker-green);
+      }
+
+      .privacy-note {
+        margin: 0;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      /* =====================================================================
+         LIVE POSTER PREVIEW COLUMN
+         ===================================================================== */
+      .preview-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .preview-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 2px;
+      }
+
+      .preview-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .preview-specs {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .canvas-frame {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 10px 30px rgba(17, 19, 23, 0.06),
+          0 1px 3px rgba(17, 19, 23, 0.04);
+      }
+
+      #posterCanvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        background: #ffffff;
+      }
+
+      .preview-caption {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Thin 4-color top bar echoing the poster design -->
+    <div class="gdg-top-stripe" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="page-shell">
+      <!-- Compact App Header -->
+      <header class="app-header">
+        <div class="brand-lockup">
+          <svg
+            class="brand-mark"
+            width="44"
+            height="24"
+            viewBox="0 0 44 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <!-- Left blue chevron < -->
+            <path
+              d="M12.5 4.5L4.5 12L12.5 19.5"
+              stroke="#4285F4"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Center red & yellow dots -->
+            <circle cx="18.2" cy="12" r="2.7" fill="#EA4335" />
+            <circle cx="25.8" cy="12" r="2.7" fill="#FBBC04" />
+            <!-- Right green chevron > -->
+            <path
+              d="M31.5 4.5L39.5 12L31.5 19.5"
+              stroke="#34A853"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">Alumni Spotlight</span>
+            <span class="brand-sub" id="uiChapterLabel">GDG on Campus · IET DAVV</span>
+          </div>
+        </div>
+        <span class="header-meta">Under 60 sec</span>
+      </header>
+
+      <main class="studio-grid">
+        <!-- ================================================================
+             FORM SECTION (SINGLE COLUMN, TAP-FRIENDLY)
+             ================================================================ -->
+        <section class="form-card" aria-labelledby="form-title">
+          <div class="form-intro">
+            <h1 id="form-title" class="form-heading">
+              Share your story <span class="accent">beyond LinkedIn</span>
+            </h1>
+            <p class="form-subtitle">
+              Fill 3 quick lines and download your ready-to-share portrait poster.
+            </p>
+          </div>
+
+          <form id="spotlightForm" class="spotlight-form" novalidate>
+            <!-- 1. Optional Photo Upload -->
+            <div class="photo-row">
+              <div class="photo-avatar-wrap">
+                <div class="photo-avatar-preview" id="photoPreviewBox">
+                  <!-- Default neutral silhouette icon -->
+                  <svg
+                    id="photoDefaultIcon"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8.5" r="4" fill="#BDC1C6" />
+                    <path
+                      d="M4.5 20.5C4.5 16.9 7.8 14.5 12 14.5C16.2 14.5 19.5 16.9 19.5 20.5"
+                      fill="#BDC1C6"
+                    />
+                  </svg>
+                  <img
+                    id="photoPreviewImg"
+                    alt="Selected profile photo preview"
+                    hidden
+                  />
+                </div>
+              </div>
+
+              <div class="photo-controls">
+                <span class="photo-title">Your Photo (optional)</span>
+                <span class="photo-hint">Auto-cropped to a circle · stays on your device</span>
+                <div class="photo-actions">
+                  <label for="photoInput" class="btn-upload">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span id="uploadBtnLabel">Choose photo</span>
+                  </label>
+                  <input
+                    id="photoInput"
+                    type="file"
+                    accept="image/*"
+                    class="visually-hidden"
+                  />
+                  <button
+                    type="button"
+                    id="removePhotoBtn"
+                    class="btn-remove-photo"
+                    hidden
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Name (Mandatory) -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="nameInput" class="field-label">
+                  Name <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+              </div>
+              <input
+                id="nameInput"
+                name="name"
+                type="text"
+                class="field-input"
+                maxlength="50"
+                autocomplete="name"
+                placeholder="e.g. Ananya Verma"
+                required
+              />
+              <p id="nameError" class="field-error" role="alert" hidden>
+                Please enter your name before downloading your poster.
+              </p>
+            </div>
+
+            <!-- 3. Designation & Company -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="roleInput" class="field-label">
+                  Designation &amp; company
+                </label>
+              </div>
+              <input
+                id="roleInput"
+                name="role"
+                type="text"
+                class="field-input"
+                maxlength="70"
+                autocomplete="organization-title"
+                placeholder="e.g. Software Engineer at Google · Batch of 2023"
+              />
+            </div>
+
+            <!-- 4. Their Journey in one line (max 100 chars) -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="journeyInput" class="field-label">
+                  <span class="step-num step-num--blue" aria-hidden="true">1</span>
+                  Your journey in one line
+                </label>
+                <span class="char-counter" id="journeyCount">0 / 100</span>
+              </div>
+              <textarea
+                id="journeyInput"
+                name="journey"
+                class="field-textarea"
+                rows="2"
+                maxlength="100"
+                placeholder="e.g. Started with C++ in 1st year, shipped 3 open-source apps, landed an SDE offer"
+              ></textarea>
+            </div>
+
+            <!-- 5. One lesson I wish I knew as a junior (max 100 chars) -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="adviceInput" class="field-label">
+                  <span class="step-num step-num--yellow" aria-hidden="true">2</span>
+                  One lesson I wish I knew as a junior
+                </label>
+                <span class="char-counter" id="adviceCount">0 / 100</span>
+              </div>
+              <textarea
+                id="adviceInput"
+                name="advice"
+                class="field-textarea"
+                rows="2"
+                maxlength="100"
+                placeholder="e.g. Build real projects early—consistency beats last-minute placement panic"
+              ></textarea>
+            </div>
+
+            <!-- 6. Hidden gem (max 60 chars) -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="gemInput" class="field-label">
+                  <span class="step-num step-num--green" aria-hidden="true">3</span>
+                  Hidden gem (course, platform, book or strategy)
+                </label>
+                <span class="char-counter" id="gemCount">0 / 60</span>
+              </div>
+              <input
+                id="gemInput"
+                name="gem"
+                type="text"
+                class="field-input"
+                maxlength="60"
+                placeholder="e.g. CS50, Striver's A2Z Sheet &amp; weekly peer mock interviews"
+              />
+            </div>
+
+            <!-- 7. Download Button -->
+            <div class="cta-block">
+              <button type="submit" id="downloadBtn" class="btn-download">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="downloadBtnText">Download Poster (PNG)</span>
+              </button>
+              <p class="privacy-note">
+                100% browser-based · Your photo and details are never uploaded anywhere.
+              </p>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================================================================
+             LIVE POSTER PREVIEW (BELOW FORM ON MOBILE, STICKY RIGHT ON DESKTOP)
+             ================================================================ -->
+        <section class="preview-column" aria-labelledby="preview-heading">
+          <div class="preview-header">
+            <h2 id="preview-heading" class="preview-title">Live Poster Preview</h2>
+            <span class="preview-specs">1080 × 1350 PNG</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas
+              id="posterCanvas"
+              width="1080"
+              height="1350"
+              aria-label="Live preview of your Alumni Spotlight poster"
+            ></canvas>
+          </div>
+
+          <p class="preview-caption">
+            Updates live as you type · Ready for WhatsApp, LinkedIn &amp; Instagram
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        /* ===================================================================
+           EDITABLE CHAPTER & POSTER CONSTANTS
+           Customize these values for any GDG on Campus chapter or series.
+           =================================================================== */
+        const POSTER_CONFIG = {
+          // Top-left brand lockup
+          brandTitle: 'GDG on Campus',
+          chapterName: 'IET DAVV',
+
+          // Top-right badge & section kicker
+          badgeText: 'ALUMNI SERIES',
+          kickerText: 'ALUMNI SPOTLIGHT',
+
+          // Hero headline ("Beyond the" / "LinkedIn Profile")
+          headlineLine1: 'Beyond the',
+          headlineBlueWord: 'LinkedIn',
+          headlineEndWord: 'Profile',
+
+          // Subtitle with bold emphasis keywords
+          subtitleSegments: [
+            { text: 'A profile shows ', bold: false },
+            { text: 'where', bold: true },
+            { text: ' they are. We show ', bold: false },
+            { text: 'how', bold: true },
+            { text: ' they got there.', bold: false },
+          ],
+
+          // Three stacked story cards
+          cards: [
+            {
+              key: 'journey',
+              number: '1',
+              title: 'Their Journey',
+              circleColor: '#4285F4',
+              numberColor: '#FFFFFF',
+            },
+            {
+              key: 'advice',
+              number: '2',
+              title: 'Their Advice',
+              circleColor: '#FBBC04',
+              numberColor: '#202124',
+            },
+            {
+              key: 'gem',
+              number: '3',
+              title: 'Hidden Gem',
+              circleColor: '#34A853',
+              numberColor: '#FFFFFF',
+            },
+          ],
+
+          // Bottom blue footer bar (3 items)
+          bottomBarTexts: [
+            'GDG on Campus IET DAVV',
+            'Alumni Series',
+            'Only in our college group',
+          ],
+
+          // Live preview placeholder copy (shown only while a field is empty;
+          // never exported into a downloaded PNG unless entered by the user)
+          previewPlaceholders: {
+            name: 'Your Name',
+            role: 'Software Engineer at Company · Batch of 2023',
+            journey:
+              'Started with C++ in 1st year, shipped 3 open-source apps, landed an SDE offer.',
+            advice:
+              'Build real projects early—consistency beats last-minute placement panic.',
+            gem: "CS50, Striver's A2Z Sheet & weekly peer mock interviews",
+          },
+
+          // Color palette
+          colors: {
+            background: '#FFFFFF',
+            blue: '#4285F4',
+            brandBlue: '#1A73E8',
+            red: '#EA4335',
+            yellow: '#FBBC04',
+            green: '#34A853',
+            kickerGreen: '#1E8E3E',
+            ink: '#111317',
+            inkStrong: '#202124',
+            muted: '#5F6368',
+            placeholder: '#9AA0A6',
+            divider: '#E8EAED',
+            cardFill: '#F8F9FA',
+            cardBorder: '#E8EAED',
+            badgeBorder: '#DADCE0',
+            avatarBg: '#F1F3F4',
+            avatarSilhouette: '#BDC1C6',
+            white: '#FFFFFF',
+          },
+
+          // Canvas output dimensions (4:5 portrait)
+          width: 1080,
+          height: 1350,
+          padX: 68,
+        };
+
+        /* ===================================================================
+           DOM REFERENCES & APP STATE
+           =================================================================== */
+        const canvas = document.getElementById('posterCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const form = document.getElementById('spotlightForm');
+        const photoInput = document.getElementById('photoInput');
+        const photoPreviewImg = document.getElementById('photoPreviewImg');
+        const photoDefaultIcon = document.getElementById('photoDefaultIcon');
+        const uploadBtnLabel = document.getElementById('uploadBtnLabel');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+        const nameInput = document.getElementById('nameInput');
+        const nameError = document.getElementById('nameError');
+        const roleInput = document.getElementById('roleInput');
+        const journeyInput = document.getElementById('journeyInput');
+        const adviceInput = document.getElementById('adviceInput');
+        const gemInput = document.getElementById('gemInput');
+
+        const journeyCount = document.getElementById('journeyCount');
+        const adviceCount = document.getElementById('adviceCount');
+        const gemCount = document.getElementById('gemCount');
+
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadBtnText = document.getElementById('downloadBtnText');
+
+        // Sync header subtitle from config
+        const uiChapterLabel = document.getElementById('uiChapterLabel');
+        if (uiChapterLabel) {
+          uiChapterLabel.textContent = `${POSTER_CONFIG.brandTitle} · ${POSTER_CONFIG.chapterName}`;
+        }
+
+        const state = {
+          photoImage: null,
+          name: '',
+          role: '',
+          journey: '',
+          advice: '',
+          gem: '',
+        };
+
+        let renderRafId = null;
+        let resetBtnTimer = null;
+
+        /* ===================================================================
+           CANVAS DRAWING HELPERS
+           =================================================================== */
+
+        /** Draws a rounded rectangle path cleanly across all browsers. */
+        function roundedRectPath(context, x, y, w, h, r) {
+          const radius = Math.min(r, w / 2, h / 2);
+          context.beginPath();
+          context.moveTo(x + radius, y);
+          context.arcTo(x + w, y, x + w, y + h, radius);
+          context.arcTo(x + w, y + h, x, y + h, radius);
+          context.arcTo(x, y + h, x, y, radius);
+          context.arcTo(x, y, x + w, y, radius);
+          context.closePath();
+        }
+
+        /**
+         * Draws uppercase/spaced text with manual letter spacing so tracking
+         * renders identically in Chrome, Safari, and Firefox.
+         */
+        function drawSpacedText(context, text, x, y, spacing) {
+          let cursorX = x;
+          for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            context.fillText(ch, cursorX, y);
+            cursorX += context.measureText(ch).width + (i < text.length - 1 ? spacing : 0);
+          }
+          return cursorX - x;
+        }
+
+        /** Measures the total pixel width of text with manual letter spacing. */
+        function measureSpacedText(context, text, spacing) {
+          if (!text.length) return 0;
+          let total = 0;
+          for (let i = 0; i < text.length; i++) {
+            total += context.measureText(text[i]).width;
+            if (i < text.length - 1) total += spacing;
+          }
+          return total;
+        }
+
+        /**
+         * Word-wraps text into lines that fit within maxWidth.
+         * Safely breaks exceptionally long unbroken words/URLs so nothing overflows.
+         */
+        function wrapTextLines(context, text, maxWidth) {
+          const clean = text.replace(/\s+/g, ' ').trim();
+          if (!clean) return [];
+
+          const words = clean.split(' ');
+          const lines = [];
+          let currentLine = '';
+
+          for (const word of words) {
+            const candidate = currentLine ? `${currentLine} ${word}` : word;
+            if (context.measureText(candidate).width <= maxWidth) {
+              currentLine = candidate;
+              continue;
+            }
+
+            if (currentLine) {
+              lines.push(currentLine);
+              currentLine = '';
+            }
+
+            // If a single word itself exceeds maxWidth, split by characters
+            if (context.measureText(word).width > maxWidth) {
+              let chunk = '';
+              for (const char of word) {
+                if (context.measureText(chunk + char).width > maxWidth && chunk) {
+                  lines.push(chunk);
+                  chunk = char;
+                } else {
+                  chunk += char;
+                }
+              }
+              currentLine = chunk;
+            } else {
+              currentLine = word;
+            }
+          }
+
+          if (currentLine) {
+            lines.push(currentLine);
+          }
+
+          return lines;
+        }
+
+        /**
+         * Auto-fits multi-line text inside a bounded box (maxWidth × maxHeight)
+         * by stepping down font size until all wrapped lines fit cleanly.
+         */
+        function drawFittedWrappedText(context, options) {
+          const {
+            text,
+            x,
+            y,
+            maxWidth,
+            maxHeight,
+            maxFontSize,
+            minFontSize = 15,
+            weight = 400,
+            family = 'Inter',
+            lineHeightRatio = 1.38,
+            color = '#5F6368',
+            maxLines = 4,
+          } = options;
+
+          let fontSize = maxFontSize;
+          let lines = [];
+          let lineHeight = fontSize * lineHeightRatio;
+
+          while (fontSize >= minFontSize) {
+            context.font = `${weight} ${fontSize}px "${family}", sans-serif`;
+            lines = wrapTextLines(context, text, maxWidth);
+            lineHeight = Math.round(fontSize * lineHeightRatio);
+            const totalHeight = lines.length * lineHeight;
+
+            if (totalHeight <= maxHeight && lines.length <= maxLines) {
+              break;
+            }
+            fontSize -= 1;
+          }
+
+          // Final clamp in extreme cases
+          if (lines.length > maxLines) {
+            lines = lines.slice(0, maxLines);
+            let last = lines[maxLines - 1];
+            while (last.length > 1 && context.measureText(`${last}…`).width > maxWidth) {
+              last = last.slice(0, -1);
+            }
+            lines[maxLines - 1] = `${last.trimEnd()}…`;
+          }
+
+          context.fillStyle = color;
+          context.textBaseline = 'top';
+          context.textAlign = 'left';
+
+          lines.forEach((line, index) => {
+            context.fillText(line, x, y + index * lineHeight);
+          });
+
+          return {
+            fontSize,
+            lineHeight,
+            linesCount: lines.length,
+            totalHeight: lines.length * lineHeight,
+          };
+        }
+
+        /**
+         * Fits a single line of text within maxWidth by shrinking font size if needed.
+         */
+        function drawFittedSingleLine(context, options) {
+          const {
+            text,
+            x,
+            y,
+            maxWidth,
+            maxFontSize,
+            minFontSize = 16,
+            weight = 700,
+            family = 'Outfit',
+            color = '#111317',
+            align = 'left',
+            baseline = 'alphabetic',
+          } = options;
+
+          let fontSize = maxFontSize;
+          while (fontSize > minFontSize) {
+            context.font = `${weight} ${fontSize}px "${family}", sans-serif`;
+            if (context.measureText(text).width <= maxWidth) break;
+            fontSize -= 1;
+          }
+
+          context.font = `${weight} ${fontSize}px "${family}", sans-serif`;
+          context.fillStyle = color;
+          context.textAlign = align;
+          context.textBaseline = baseline;
+          context.fillText(text, x, y, maxWidth);
+          return fontSize;
+        }
+
+        /**
+         * Draws mixed regular + bold subtitle segments with automatic line wrapping.
+         */
+        function drawRichSubtitle(context, segments, x, y, maxWidth, fontSize, lineHeight) {
+          // Tokenize into words keeping their bold flag
+          const tokens = [];
+          for (const seg of segments) {
+            const parts = seg.text.split(/(\s+)/);
+            for (const part of parts) {
+              if (!part) continue;
+              tokens.push({ text: part, bold: seg.bold });
+            }
+          }
+
+          const lines = [];
+          let currentLine = [];
+          let currentWidth = 0;
+
+          for (const token of tokens) {
+            context.font = `${token.bold ? 700 : 400} ${fontSize}px "Inter", sans-serif`;
+            const width = context.measureText(token.text).width;
+
+            // Skip leading whitespace at line start
+            if (currentLine.length === 0 && /^\s+$/.test(token.text)) {
+              continue;
+            }
+
+            if (currentWidth + width > maxWidth && currentLine.length > 0 && !/^\s+$/.test(token.text)) {
+              lines.push(currentLine);
+              currentLine = [token];
+              currentWidth = width;
+            } else {
+              currentLine.push(token);
+              currentWidth += width;
+            }
+          }
+          if (currentLine.length > 0) lines.push(currentLine);
+
+          context.textBaseline = 'top';
+          context.textAlign = 'left';
+
+          lines.forEach((lineTokens, rowIndex) => {
+            let cursorX = x;
+            const rowY = y + rowIndex * lineHeight;
+            for (const token of lineTokens) {
+              context.font = `${token.bold ? 700 : 400} ${fontSize}px "Inter", sans-serif`;
+              context.fillStyle = token.bold
+                ? POSTER_CONFIG.colors.inkStrong
+                : POSTER_CONFIG.colors.muted;
+              context.fillText(token.text, cursorX, rowY);
+              cursorX += context.measureText(token.text).width;
+            }
+          });
+        }
+
+        /**
+         * Draws the GDG chevron logo ("< • • >") with blue left chevron,
+         * red & yellow dots in the center, and green right chevron.
+         */
+        function drawGdgLogo(context, x, y) {
+          context.save();
+          context.lineCap = 'round';
+          context.lineJoin = 'round';
+          context.lineWidth = 7;
+
+          // Left chevron "<" in Google Blue
+          context.strokeStyle = POSTER_CONFIG.colors.blue;
+          context.beginPath();
+          context.moveTo(x + 22, y + 6);
+          context.lineTo(x + 4, y + 23);
+          context.lineTo(x + 22, y + 40);
+          context.stroke();
+
+          // Red & yellow dots between chevrons
+          context.fillStyle = POSTER_CONFIG.colors.red;
+          context.beginPath();
+          context.arc(x + 34, y + 23, 5.5, 0, Math.PI * 2);
+          context.fill();
+
+          context.fillStyle = POSTER_CONFIG.colors.yellow;
+          context.beginPath();
+          context.arc(x + 50, y + 23, 5.5, 0, Math.PI * 2);
+          context.fill();
+
+          // Right chevron ">" in Google Green
+          context.strokeStyle = POSTER_CONFIG.colors.green;
+          context.beginPath();
+          context.moveTo(x + 62, y + 6);
+          context.lineTo(x + 80, y + 23);
+          context.lineTo(x + 62, y + 40);
+          context.stroke();
+
+          context.restore();
+        }
+
+        /**
+         * Draws the senior's circular avatar with a thin blue ring and cover-fit crop.
+         * Falls back to a clean neutral silhouette if no image is selected.
+         */
+        function drawCircularAvatar(context, cx, cy, photoRadius, image) {
+          const { colors } = POSTER_CONFIG;
+
+          // Outer thin blue ring (with crisp white gap between ring & photo)
+          context.save();
+          context.beginPath();
+          context.arc(cx, cy, photoRadius + 6, 0, Math.PI * 2);
+          context.strokeStyle = colors.brandBlue;
+          context.lineWidth = 3.5;
+          context.stroke();
+          context.restore();
+
+          // Clipped circular photo area
+          context.save();
+          context.beginPath();
+          context.arc(cx, cy, photoRadius, 0, Math.PI * 2);
+          context.closePath();
+          context.clip();
+
+          if (image && image.naturalWidth > 0 && image.naturalHeight > 0) {
+            // Compute "cover" fit source rectangle
+            const imgW = image.naturalWidth;
+            const imgH = image.naturalHeight;
+            let sx = 0;
+            let sy = 0;
+            let sSize = 0;
+
+            if (imgW > imgH) {
+              // Landscape: center crop horizontally
+              sSize = imgH;
+              sx = (imgW - sSize) / 2;
+              sy = 0;
+            } else {
+              // Portrait or square: slight upward bias to keep faces framed well
+              sSize = imgW;
+              sx = 0;
+              sy = (imgH - sSize) * 0.25;
+            }
+
+            const diameter = photoRadius * 2;
+            context.drawImage(
+              image,
+              sx,
+              sy,
+              sSize,
+              sSize,
+              cx - photoRadius,
+              cy - photoRadius,
+              diameter,
+              diameter
+            );
+          } else {
+            // Neutral placeholder avatar
+            context.fillStyle = colors.avatarBg;
+            context.fillRect(cx - photoRadius, cy - photoRadius, photoRadius * 2, photoRadius * 2);
+
+            context.fillStyle = colors.avatarSilhouette;
+            // Head
+            context.beginPath();
+            context.arc(cx, cy - photoRadius * 0.16, photoRadius * 0.31, 0, Math.PI * 2);
+            context.fill();
+            // Shoulders (full circle clipped cleanly by circular avatar mask)
+            context.beginPath();
+            context.arc(cx, cy + photoRadius * 0.92, photoRadius * 0.68, 0, Math.PI * 2);
+            context.fill();
+          }
+
+          context.restore();
+        }
+
+        /* ===================================================================
+           MAIN POSTER RENDERER (1080 × 1350)
+           =================================================================== */
+        function renderPoster(isExport = false) {
+          const { width: W, height: H, padX, colors } = POSTER_CONFIG;
+          const contentWidth = W - padX * 2;
+
+          // 1. Pure white background
+          ctx.fillStyle = colors.background;
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Thin 4-color bar across the very top (4 equal segments)
+          const topBarH = 14;
+          const segW = W / 4;
+          const topColors = [colors.blue, colors.red, colors.yellow, colors.green];
+          topColors.forEach((col, idx) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(idx * segW, 0, segW + 1, topBarH);
+          });
+
+          // 3. Top Header: Left GDG Logo + Chapter Name | Right Outlined Pill Badge
+          const headerY = 58;
+          drawGdgLogo(ctx, padX, headerY + 4);
+
+          const brandTextX = padX + 98;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.font = '700 28px "Outfit", sans-serif';
+          ctx.fillStyle = colors.inkStrong;
+          ctx.fillText(POSTER_CONFIG.brandTitle, brandTextX, headerY + 2);
+
+          ctx.font = '500 19px "Inter", sans-serif';
+          ctx.fillStyle = colors.muted;
+          drawSpacedText(ctx, POSTER_CONFIG.chapterName, brandTextX, headerY + 36, 0.8);
+
+          // Top-right outlined rounded pill badge ("ALUMNI SERIES")
+          ctx.font = '600 15.5px "Inter", sans-serif';
+          const badgeSpacing = 2.4;
+          const badgeTextW = measureSpacedText(ctx, POSTER_CONFIG.badgeText, badgeSpacing);
+          const badgePadX = 24;
+          const badgeH = 44;
+          const badgeW = badgeTextW + badgePadX * 2;
+          const badgeX = W - padX - badgeW;
+          const badgeY = headerY + 6;
+
+          roundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+          ctx.fillStyle = colors.white;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = colors.badgeBorder;
+          ctx.stroke();
+
+          ctx.fillStyle = colors.muted;
+          ctx.textBaseline = 'middle';
+          drawSpacedText(
+            ctx,
+            POSTER_CONFIG.badgeText,
+            badgeX + badgePadX,
+            badgeY + badgeH / 2 + 0.5,
+            badgeSpacing
+          );
+
+          // 4. Green letter-spaced caps kicker ("ALUMNI SPOTLIGHT")
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          ctx.font = '700 19px "Inter", sans-serif';
+          ctx.fillStyle = colors.kickerGreen;
+          drawSpacedText(ctx, POSTER_CONFIG.kickerText, padX, 162, 3.2);
+
+          // 5. Large bold heading ("Beyond the" / "LinkedIn Profile") with auto-shrink safety
+          let headingFontSize = 76;
+          const fullLine2 = `${POSTER_CONFIG.headlineBlueWord} ${POSTER_CONFIG.headlineEndWord}`;
+          while (headingFontSize > 44) {
+            ctx.font = `800 ${headingFontSize}px "Outfit", sans-serif`;
+            if (
+              ctx.measureText(POSTER_CONFIG.headlineLine1).width <= contentWidth &&
+              ctx.measureText(fullLine2).width <= contentWidth
+            ) {
+              break;
+            }
+            headingFontSize -= 2;
+          }
+
+          ctx.font = `800 ${headingFontSize}px "Outfit", sans-serif`;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+
+          // Line 1: "Beyond the"
+          ctx.fillStyle = colors.ink;
+          ctx.fillText(POSTER_CONFIG.headlineLine1, padX, 198);
+
+          // Line 2: "LinkedIn" (blue) + " Profile" (black)
+          const line2Y = 198 + Math.round(headingFontSize * 1.06);
+          ctx.fillStyle = colors.brandBlue;
+          ctx.fillText(POSTER_CONFIG.headlineBlueWord, padX, line2Y);
+          const blueWordW = ctx.measureText(POSTER_CONFIG.headlineBlueWord).width;
+
+          ctx.fillStyle = colors.ink;
+          ctx.fillText(` ${POSTER_CONFIG.headlineEndWord}`, padX + blueWordW, line2Y);
+
+          // 6. Grey subtitle with bold keywords
+          drawRichSubtitle(ctx, POSTER_CONFIG.subtitleSegments, padX, 376, contentWidth, 25, 36);
+
+          // 7. Divider line #1
+          ctx.fillStyle = colors.divider;
+          ctx.fillRect(padX, 434, contentWidth, 1.5);
+
+          // 8. Senior Profile Block (Round photo + Name + Designation)
+          const profileCenterY = 532;
+          const photoRadius = 62;
+          const photoCx = padX + photoRadius + 6;
+          drawCircularAvatar(ctx, photoCx, profileCenterY, photoRadius, state.photoImage);
+
+          const infoX = padX + (photoRadius + 6) * 2 + 28;
+          const infoMaxW = W - padX - infoX;
+
+          const trimmedName = state.name.trim();
+          const trimmedRole = state.role.trim();
+
+          const displayName = trimmedName || (isExport ? '' : POSTER_CONFIG.previewPlaceholders.name);
+          const displayRole = trimmedRole || (isExport ? '' : POSTER_CONFIG.previewPlaceholders.role);
+
+          const isNamePlaceholder = !trimmedName && !isExport;
+          const isRolePlaceholder = !trimmedRole && !isExport;
+
+          if (displayRole) {
+            // Name + Role stacked neatly around profileCenterY
+            drawFittedSingleLine(ctx, {
+              text: displayName,
+              x: infoX,
+              y: profileCenterY - 8,
+              maxWidth: infoMaxW,
+              maxFontSize: 42,
+              minFontSize: 24,
+              weight: 700,
+              family: 'Outfit',
+              color: isNamePlaceholder ? colors.placeholder : colors.ink,
+              baseline: 'bottom',
+            });
+
+            drawFittedWrappedText(ctx, {
+              text: displayRole,
+              x: infoX,
+              y: profileCenterY + 2,
+              maxWidth: infoMaxW,
+              maxHeight: 62,
+              maxFontSize: 23,
+              minFontSize: 16,
+              weight: 500,
+              family: 'Inter',
+              lineHeightRatio: 1.32,
+              color: isRolePlaceholder ? colors.placeholder : colors.muted,
+              maxLines: 2,
+            });
+          } else if (displayName) {
+            // Only Name entered: vertically center it with the avatar
+            drawFittedSingleLine(ctx, {
+              text: displayName,
+              x: infoX,
+              y: profileCenterY,
+              maxWidth: infoMaxW,
+              maxFontSize: 44,
+              minFontSize: 26,
+              weight: 700,
+              family: 'Outfit',
+              color: isNamePlaceholder ? colors.placeholder : colors.ink,
+              baseline: 'middle',
+            });
+          }
+
+          // 9. Divider line #2
+          ctx.fillStyle = colors.divider;
+          ctx.fillRect(padX, 628, contentWidth, 1.5);
+
+          // 10. Three Vertically Stacked Full-Width Cards
+          const cardsStartY = 660;
+          const cardHeight = 166;
+          const cardGap = 22;
+          const cardRadius = 24;
+
+          POSTER_CONFIG.cards.forEach((card, index) => {
+            const cardY = cardsStartY + index * (cardHeight + cardGap);
+
+            // Card background & thin light border
+            roundedRectPath(ctx, padX, cardY, contentWidth, cardHeight, cardRadius);
+            ctx.fillStyle = colors.cardFill;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = colors.cardBorder;
+            ctx.stroke();
+
+            // Numbered circle badge (1 blue, 2 yellow, 3 green)
+            const circleR = 24;
+            const circleCx = padX + 30 + circleR;
+            const circleCy = cardY + 46;
+
+            ctx.beginPath();
+            ctx.arc(circleCx, circleCy, circleR, 0, Math.PI * 2);
+            ctx.fillStyle = card.circleColor;
+            ctx.fill();
+
+            ctx.font = '700 24px "Outfit", sans-serif';
+            ctx.fillStyle = card.numberColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(card.number, circleCx, circleCy + 1);
+
+            // Card text column
+            const textX = padX + 98;
+            const textMaxW = contentWidth - 98 - 32;
+
+            // Bold card title aligned with circle center
+            ctx.font = '700 26px "Outfit", sans-serif';
+            ctx.fillStyle = colors.ink;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(card.title, textX, circleCy);
+
+            // Senior's response text (auto-wrapped + auto-shrunk if needed)
+            const rawVal = (state[card.key] || '').trim();
+            const isPlaceholder = !rawVal && !isExport;
+            const bodyText = rawVal || (isExport ? '—' : POSTER_CONFIG.previewPlaceholders[card.key]);
+
+            drawFittedWrappedText(ctx, {
+              text: bodyText,
+              x: textX,
+              y: cardY + 76,
+              maxWidth: textMaxW,
+              maxHeight: cardHeight - 92,
+              maxFontSize: 23,
+              minFontSize: 15,
+              weight: 400,
+              family: 'Inter',
+              lineHeightRatio: 1.38,
+              color: isPlaceholder ? colors.placeholder : colors.muted,
+              maxLines: 3,
+            });
+          });
+
+          // 11. Bottom Full-Width Blue Rounded Bar
+          const barY = 1234;
+          const barH = 74;
+          const barRadius = 20;
+
+          roundedRectPath(ctx, padX, barY, contentWidth, barH, barRadius);
+          ctx.fillStyle = colors.brandBlue;
+          ctx.fill();
+
+          const [barLeft, barMid, barRight] = POSTER_CONFIG.bottomBarTexts;
+          const barPadX = 34;
+          const barInnerW = contentWidth - barPadX * 2;
+          const barCenterY = barY + barH / 2 + 1;
+
+          // Auto-shrink bottom bar font if custom labels are long
+          let barFontSize = 20;
+          while (barFontSize > 13) {
+            ctx.font = `700 ${barFontSize}px "Outfit", sans-serif`;
+            const sumW =
+              ctx.measureText(barLeft).width +
+              ctx.measureText(barMid).width +
+              ctx.measureText(barRight).width +
+              96; // breathing room + dot separators
+            if (sumW <= barInnerW) break;
+            barFontSize -= 1;
+          }
+
+          ctx.font = `700 ${barFontSize}px "Outfit", sans-serif`;
+          ctx.fillStyle = colors.white;
+          ctx.textBaseline = 'middle';
+
+          // Left text
+          ctx.textAlign = 'left';
+          ctx.fillText(barLeft, padX + barPadX, barCenterY);
+
+          // Center text
+          ctx.textAlign = 'center';
+          ctx.fillText(barMid, W / 2, barCenterY);
+
+          // Right text
+          ctx.textAlign = 'right';
+          ctx.fillText(barRight, padX + contentWidth - barPadX, barCenterY);
+
+          // Subtle translucent separator dots positioned in the gaps between texts
+          const leftEnd = padX + barPadX + ctx.measureText(barLeft).width;
+          const midHalf = ctx.measureText(barMid).width / 2;
+          const midStart = W / 2 - midHalf;
+          const midEnd = W / 2 + midHalf;
+          const rightStart = padX + contentWidth - barPadX - ctx.measureText(barRight).width;
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          if (midStart - leftEnd > 24) {
+            ctx.beginPath();
+            ctx.arc((leftEnd + midStart) / 2, barCenterY - 1, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (rightStart - midEnd > 24) {
+            ctx.beginPath();
+            ctx.arc((midEnd + rightStart) / 2, barCenterY - 1, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        /** Coalesces rapid typing events to 1 redraw per animation frame. */
+        function scheduleRender() {
+          if (renderRafId !== null) return;
+          renderRafId = requestAnimationFrame(() => {
+            renderRafId = null;
+            renderPoster(false);
+          });
+        }
+
+        /* ===================================================================
+           FORM INTERACTIONS, LIVE COUNTERS & PHOTO UPLOAD (FILEREADER)
+           =================================================================== */
+
+        function updateCounter(inputEl, counterEl, maxLen) {
+          const len = inputEl.value.length;
+          counterEl.textContent = `${len} / ${maxLen}`;
+          counterEl.classList.toggle('is-limit', len >= maxLen);
+          counterEl.classList.toggle('is-near', len >= Math.floor(maxLen * 0.85) && len < maxLen);
+        }
+
+        nameInput.addEventListener('input', () => {
+          state.name = nameInput.value;
+          if (state.name.trim()) {
+            nameInput.classList.remove('is-invalid');
+            nameError.hidden = true;
+          }
+          scheduleRender();
+        });
+
+        roleInput.addEventListener('input', () => {
+          state.role = roleInput.value;
+          scheduleRender();
+        });
+
+        journeyInput.addEventListener('input', () => {
+          state.journey = journeyInput.value;
+          updateCounter(journeyInput, journeyCount, 100);
+          scheduleRender();
+        });
+
+        adviceInput.addEventListener('input', () => {
+          state.advice = adviceInput.value;
+          updateCounter(adviceInput, adviceCount, 100);
+          scheduleRender();
+        });
+
+        gemInput.addEventListener('input', () => {
+          state.gem = gemInput.value;
+          updateCounter(gemInput, gemCount, 60);
+          scheduleRender();
+        });
+
+        // Photo upload via FileReader (never uploaded to any server)
+        photoInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (loadEvent) => {
+            const dataUrl = loadEvent.target && loadEvent.target.result;
+            if (typeof dataUrl !== 'string') return;
+
+            const img = new Image();
+            img.onload = () => {
+              state.photoImage = img;
+              photoPreviewImg.src = dataUrl;
+              photoPreviewImg.hidden = false;
+              photoDefaultIcon.style.display = 'none';
+              uploadBtnLabel.textContent = 'Change photo';
+              removePhotoBtn.hidden = false;
+              scheduleRender();
+            };
+            img.src = dataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        removePhotoBtn.addEventListener('click', () => {
+          state.photoImage = null;
+          photoInput.value = '';
+          photoPreviewImg.removeAttribute('src');
+          photoPreviewImg.hidden = true;
+          photoDefaultIcon.style.display = '';
+          uploadBtnLabel.textContent = 'Choose photo';
+          removePhotoBtn.hidden = true;
+          scheduleRender();
+        });
+
+        /* ===================================================================
+           PNG EXPORT & FILENAME SANITIZATION
+           =================================================================== */
+
+        function toSlug(rawName) {
+          const slug = rawName
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+          return slug || 'senior';
+        }
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const trimmedName = state.name.trim();
+          if (!trimmedName) {
+            nameInput.classList.add('is-invalid');
+            nameError.hidden = false;
+            nameInput.focus();
+            return;
+          }
+
+          // Ensure Google Fonts are fully loaded before exporting
+          await ensureFontsLoaded();
+
+          // Render clean export version (no placeholder ghost text)
+          renderPoster(true);
+
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = `${toSlug(trimmedName)}-alumni-spotlight.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          // Restore live preview right after export
+          renderPoster(false);
+
+          // Brief visual confirmation
+          clearTimeout(resetBtnTimer);
+          downloadBtn.classList.add('is-success');
+          downloadBtnText.textContent = 'Poster Downloaded!';
+          resetBtnTimer = setTimeout(() => {
+            downloadBtn.classList.remove('is-success');
+            downloadBtnText.textContent = 'Download Poster (PNG)';
+          }, 2200);
+        });
+
+        /* ===================================================================
+           FONT LOADING & INITIAL RENDER
+           =================================================================== */
+
+        async function ensureFontsLoaded() {
+          if (!document.fonts) return;
+          try {
+            await Promise.all([
+              document.fonts.load('600 24px "Outfit"'),
+              document.fonts.load('700 42px "Outfit"'),
+              document.fonts.load('800 76px "Outfit"'),
+              document.fonts.load('400 24px "Inter"'),
+              document.fonts.load('500 23px "Inter"'),
+              document.fonts.load('600 16px "Inter"'),
+              document.fonts.load('700 25px "Inter"'),
+            ]);
+            await document.fonts.ready;
+          } catch (_) {
+            // Gracefully proceed with fallback sans-serif if offline
+          }
+        }
+
+        async function init() {
+          updateCounter(journeyInput, journeyCount, 100);
+          updateCounter(adviceInput, adviceCount, 100);
+          updateCounter(gemInput, gemCount, 60);
+
+          // Wait for fonts before the initial canvas paint
+          await ensureFontsLoaded();
+          renderPoster(false);
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
